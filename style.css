@@ -1,0 +1,57 @@
+body {
+    background: linear-gradient(#af67e9, #6565e7);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    width: 800px;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e1f36;
+}
+
+.item {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+.question {
+    background: none;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    color: #1e1f36;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+}
+
+.question span {
+    color: orange;
+}
+
+.answer {
+    color: gray;
+    font-size: 13px;
+    display: none;
+}
+
+.open .answer {
+    display: block;
+}
+
+.open .question span {
+    transform: rotate(180deg);
+}
