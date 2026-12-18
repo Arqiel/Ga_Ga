@@ -37,6 +37,9 @@ h1 {
     display: flex;
     justify-content: space-between;
 }
+.question:hover {
+    color:burlywood
+}
 
 .question span {
     color: orange;
