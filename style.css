@@ -48,6 +48,10 @@ h1 {
     display: none;
 }
 
+.answer:hover {
+    color: burlywood;
+}
+
 .open .answer {
     display: block;
 }
