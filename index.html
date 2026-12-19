@@ -8,12 +8,13 @@
     <title>FAQ</title>
   </head>
   <body>
-    <div class="card">
+    <main class="card">
       <h1>FAQ</h1>
 
       <div class="item">
-        <button class="question">
-          How many team members can I invite? <span>v</span>
+        <button class="question" type="button" aria-expanded="false">
+          <span>How many team members can I invite?</span>
+          <span class="chevron" aria-hidden="true"></span>
         </button>
         <p class="answer">
           You can invite up to 2 additional users on the Free plan.
@@ -21,8 +22,9 @@
       </div>
 
       <div class="item open">
-        <button class="question">
-          What is the maximum file upload size? <span>v</span>
+        <button class="question" type="button" aria-expanded="true">
+          <span>What is the maximum file upload size?</span>
+          <span class="chevron" aria-hidden="true"></span>
         </button>
         <p class="answer">
           No more than 2GB. All files in your account must fit your allotted
@@ -31,15 +33,17 @@
       </div>
 
       <div class="item">
-        <button class="question">
-          How do I reset my password? <span>v</span>
+        <button class="question" type="button" aria-expanded="false">
+          <span>How do I reset my password?</span>
+          <span class="chevron" aria-hidden="true"></span>
         </button>
         <p class="answer">Click "Forgot password" from the login page.</p>
       </div>
 
       <div class="item">
-        <button class="question">
-          Can I cancel my subscription? <span>v</span>
+        <button class="question" type="button" aria-expanded="false">
+          <span>Can I cancel my subscription?</span>
+          <span class="chevron" aria-hidden="true"></span>
         </button>
         <p class="answer">
           Yes! Send us a message and we'll process your request.
@@ -47,21 +51,21 @@
       </div>
 
       <div class="item">
-        <button class="question">
-          Do you provide additional support? <span>v</span>
+        <button class="question" type="button" aria-expanded="false">
+          <span>Do you provide additional support?</span>
+          <span class="chevron" aria-hidden="true"></span>
         </button>
         <p class="answer">Chat and email support is available 24/7.</p>
       </div>
-    </div>
+    </main>
 
     <script>
-      var questions = document.querySelectorAll(".question");
-
-      for (var i = 0; i < questions.length; i++) {
-        questions[i].onclick = function () {
-          this.parentElement.classList.toggle("open");
-        };
-      }
+      document.querySelectorAll(".question").forEach((question) => {
+        question.addEventListener("click", () => {
+          const isOpen = question.parentElement.classList.toggle("open");
+          question.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
     </script>
   </body>
 </html>
